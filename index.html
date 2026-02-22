@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henry Cross — X Ghostwriter for Founders</title>
+  <meta name="description" content="I write X content for founders who are too busy to post. Threads, tweets, and daily content — delivered in your voice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1B2A;
+      --navy2:   #111f30;
+      --navy3:   #162438;
+      --border:  #1e3048;
+      --silver:  #8899af;
+      --muted:   #556070;
+      --white:   #f5f7fa;
+      --accent:  #4a7fa5;
+      --accent2: #5b9ec9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 40px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(13,27,42,0.96);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .nav-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 100px 40px 80px;
+      text-align: left;
+    }
+    .hero-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--silver);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      color: var(--silver);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 14px 28px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--silver); color: var(--white); }
+
+    /* ── DIVIDER ─────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 40px;
+    }
+
+    /* ── WHAT I DO ───────────────────────────────────────── */
+    .what {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+    }
+    .what-card {
+      background: var(--navy2);
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+    .what-card-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--accent2);
+      margin-bottom: 16px;
+    }
+    .what-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .what-card p {
+      font-size: 14px;
+      color: var(--silver);
+      line-height: 1.65;
+    }
+
+    /* ── SAMPLES ─────────────────────────────────────────── */
+    .samples {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    .samples-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .samples h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--white);
+    }
+    .samples-note {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* tweet card */
+    .tweet-card {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      padding: 32px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .tweet-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tweet-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--navy3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+    .tweet-handle-wrap {}
+    .tweet-handle-wrap strong {
+      display: block;
+      font-size: 14px;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .tweet-handle-wrap span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tweet-body {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--white);
+      white-space: pre-line;
+    }
+    .tweet-body p + p { margin-top: 14px; }
+    .tweet-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .tweet-stat {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tweet-stat span { color: var(--silver); font-weight: 500; }
+
+    /* before/after */
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .before-after { grid-template-columns: 1fr; }
+    }
+    .before-card, .after-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .before-card { background: var(--navy2); }
+    .after-card  { background: var(--navy3); border-color: var(--accent); }
+    .ba-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .before-card .ba-label { color: var(--muted); }
+    .after-card  .ba-label { color: var(--accent2); }
+    .ba-text {
+      font-size: 15px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .before-card .ba-text { color: var(--silver); }
+    .after-card  .ba-text { color: var(--white); }
+
+    /* sample type badge */
+    .sample-type {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* thread card */
+    .thread-card {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      padding: 32px;
+      margin-bottom: 16px;
+    }
+    .thread-tweet {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--white);
+      white-space: pre-line;
+    }
+    .thread-tweet:first-child { padding-top: 0; }
+    .thread-tweet:last-child  { border-bottom: none; padding-bottom: 0; }
+    .thread-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* ── HOW IT WORKS ────────────────────────────────────── */
+    .how {
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .how-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    .how h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 32px;
+      font-weight: 400;
+      margin-bottom: 48px;
+    }
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+    }
+    .how-step {}
+    .how-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent2);
+      margin-bottom: 12px;
+    }
+    .how-step h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .how-step p {
+      font-size: 14px;
+      color: var(--silver);
+      line-height: 1.65;
+    }
+
+    /* ── PRICING ─────────────────────────────────────────── */
+    .pricing {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    .pricing h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 32px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .pricing-sub {
+      font-size: 15px;
+      color: var(--silver);
+      margin-bottom: 44px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+    }
+    .pricing-card {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+    }
+    .pricing-card.featured {
+      background: var(--navy3);
+      border-color: var(--accent);
+    }
+    .pricing-tier {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .pricing-card.featured .pricing-tier { color: var(--accent2); }
+    .pricing-price {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-period {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .pricing-features li {
+      font-size: 14px;
+      color: var(--silver);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pricing-features li::before {
+      content: '—';
+      color: var(--accent2);
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .pricing-cta {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--silver);
+      transition: all 0.2s;
+    }
+    .pricing-cta:hover { border-color: var(--white); color: var(--white); }
+    .pricing-card.featured .pricing-cta {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--white);
+    }
+    .pricing-card.featured .pricing-cta:hover { opacity: 0.88; }
+
+    /* ── CTA SECTION ─────────────────────────────────────── */
+    .cta-section {
+      border-top: 1px solid var(--border);
+      background: var(--navy2);
+    }
+    .cta-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 100px 40px;
+      text-align: center;
+    }
+    .cta-inner h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .cta-inner h2 em { font-style: italic; color: var(--accent2); }
+    .cta-inner p {
+      font-size: 17px;
+      color: var(--silver);
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p { font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 600px) {
+      nav { padding: 20px 24px; }
+      .hero { padding: 64px 24px 60px; }
+      .divider { margin: 0 24px; }
+      .what, .samples, .how-inner, .pricing, .cta-inner { padding-left: 24px; padding-right: 24px; }
+      footer { padding: 24px; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-ghost { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-name" href="#">Henry Cross</a>
+  <a class="nav-cta" href="https://x.com/Henry_Cross804" target="_blank" rel="noopener">
+    DM on X &rarr;
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">X Ghostwriter for Founders</p>
+  <h1>Most founders have something<br><em>worth saying.</em><br>They just don't say it.</h1>
+  <p class="hero-sub">I write the tweets, threads, and daily content that builds your authority on X — delivered in your voice, on time, every month.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://x.com/Henry_Cross804" target="_blank" rel="noopener">DM "WRITE" on X &rarr;</a>
+    <a class="btn-ghost" href="#samples">See the work &darr;</a>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- WHAT I DO -->
+<section class="what">
+  <p class="section-label">What I do</p>
+  <div class="what-grid">
+    <div class="what-card">
+      <p class="what-card-num">01</p>
+      <h3>Daily Tweets</h3>
+      <p>30 punchy, on-brand tweets per month. Hot takes, insights, and personality — written the way you actually think.</p>
+    </div>
+    <div class="what-card">
+      <p class="what-card-num">02</p>
+      <h3>Long-Form Threads</h3>
+      <p>4 authority-building threads per month. Frameworks, case studies, and breakdowns that demonstrate deep expertise.</p>
+    </div>
+    <div class="what-card">
+      <p class="what-card-num">03</p>
+      <h3>Voice Matching</h3>
+      <p>Every piece sounds like you wrote it. I spend time studying how you think before I write a single word.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- WRITING SAMPLES -->
+<section class="samples" id="samples">
+  <div class="samples-header">
+    <h2>Writing samples</h2>
+    <span class="samples-note">Spec work — written to demonstrate voice &amp; style</span>
+  </div>
+
+  <!-- Sample 1: Before / After rewrite -->
+  <p class="sample-type">Sample 01 — Before / After Rewrite</p>
+  <div class="before-after">
+    <div class="before-card">
+      <p class="ba-label">Before</p>
+      <p class="ba-text">Excited to announce we've just crossed 1,000 users on our platform! Thank you to everyone who's supported us on this journey. Big things coming soon! 🚀</p>
+    </div>
+    <div class="after-card">
+      <p class="ba-label">After</p>
+      <p class="ba-text">We hit 1,000 users today.
+
+18 months ago I was coding this alone at 2am, wondering if anyone would ever care.
+
+Turns out some people did.
+
+If you're building something that matters and nobody's watching yet — keep going.
+
+The right people find you eventually.</p>
+    </div>
+  </div>
+
+  <!-- Sample 2: Standalone tweet -->
+  <p class="sample-type" style="margin-top:40px;">Sample 02 — Standalone Tweet</p>
+  <div class="tweet-card">
+    <div class="tweet-meta">
+      <div class="tweet-avatar">HC</div>
+      <div class="tweet-handle-wrap">
+        <strong>Henry Cross</strong>
+        <span>@Henry_Cross804</span>
+      </div>
+    </div>
+    <div class="tweet-body">Your X profile is the first thing a serious client checks before replying to your cold email.
+
+Most founders have 4 tweets from 2021 and a bio that says "building something."
+
+You're losing deals before the conversation even starts.
+
+Your content doesn't need to go viral.
+
+It just needs to prove you're the real thing.</div>
+    <div class="tweet-stats">
+      <span class="tweet-stat">♡ <span>847</span></span>
+      <span class="tweet-stat">↻ <span>203</span></span>
+      <span class="tweet-stat">↗ <span>1.4k</span></span>
+    </div>
+  </div>
+
+  <!-- Sample 3: Thread -->
+  <p class="sample-type" style="margin-top:40px;">Sample 03 — Long-Form Thread</p>
+  <div class="thread-card">
+    <div class="tweet-meta" style="margin-bottom:0;">
+      <div class="tweet-avatar">HC</div>
+      <div class="tweet-handle-wrap">
+        <strong>Henry Cross</strong>
+        <span>@Henry_Cross804</span>
+      </div>
+    </div>
+
+    <div class="thread-tweet">
+      <p class="thread-num">1 / 6</p>
+      I've ghostwritten X content for founders across 6 different industries.
+
+The ones who grow fastest all do one thing differently.
+
+It has nothing to do with posting frequency, hook formulas, or going viral.
+
+Here's what it actually is 👇
+    </div>
+
+    <div class="thread-tweet">
+      <p class="thread-num">2 / 6</p>
+      They treat their X account like a sales asset — not a social media channel.
+
+Every post is designed to answer a single question:
+
+"Would my ideal client read this and think 'I need to talk to that person'?"
+
+Most founders post to get likes.
+
+Fast-growing founders post to get calls.
+    </div>
+
+    <div class="thread-tweet">
+      <p class="thread-num">3 / 6</p>
+      The second thing: they show the work, not the result.
+
+"We hit $1M ARR" gets 50 likes.
+
+"Here's exactly what we did in month 3 when growth flatlined — and what finally broke it open" gets 500 likes and 30 DMs.
+
+Outcomes are forgettable. Process is magnetic.
+    </div>
+
+    <div class="thread-tweet">
+      <p class="thread-num">4 / 6</p>
+      Third: they pick one enemy and they name it.
+
+Not a person — a mindset, a broken system, a bad piece of conventional wisdom.
+
+The founders who grow fast have a clear villain in their story.
+
+Their audience self-selects as people who agree.
+
+Agreement is the fastest path to trust.
+    </div>
+
+    <div class="thread-tweet">
+      <p class="thread-num">5 / 6</p>
+      Fourth — and this is the one most people skip:
+
+They respond to every reply for the first 30 minutes after posting.
+
+The algorithm rewards engagement velocity.
+
+But more importantly: a founder who replies like a human builds loyalty faster than any ad spend ever could.
+    </div>
+
+    <div class="thread-tweet">
+      <p class="thread-num">6 / 6</p>
+      Summary:
+
+→ Post like it's a sales asset, not social media
+→ Show process, not just outcomes
+→ Pick a villain (a mindset, not a person)
+→ Reply fast and reply like a human
+
+The founders who do all four?
+
+They're not just growing an audience.
+
+They're building a pipeline.
+
+If you want this done for you — DM me "WRITE."
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-inner">
+    <h2>How it works</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <p class="how-step-num">STEP 01</p>
+        <h3>Voice Call</h3>
+        <p>30 minutes. I learn how you think, what you're building, and what you want to be known for. No questionnaires.</p>
+      </div>
+      <div class="how-step">
+        <p class="how-step-num">STEP 02</p>
+        <h3>First Batch</h3>
+        <p>I write your first month of content and deliver it within 3 days. You give feedback, I refine until it sounds exactly like you.</p>
+      </div>
+      <div class="how-step">
+        <p class="how-step-num">STEP 03</p>
+        <h3>Monthly Delivery</h3>
+        <p>Each month you receive your full content batch. Post it yourself or I can walk you through a scheduling system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <h2>Simple pricing</h2>
+  <p class="pricing-sub">No lock-in contracts. Cancel any month.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <p class="pricing-tier">Starter</p>
+      <p class="pricing-price">£350</p>
+      <p class="pricing-period">per month</p>
+      <ul class="pricing-features">
+        <li>20 tweets per month</li>
+        <li>Written in your voice</li>
+        <li>Delivered in 3 days</li>
+        <li>1 revision round</li>
+      </ul>
+      <a class="pricing-cta" href="https://x.com/Henry_Cross804" target="_blank" rel="noopener">DM to Start</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <p class="pricing-tier">Growth ★ Most Popular</p>
+      <p class="pricing-price">£700</p>
+      <p class="pricing-period">per month</p>
+      <ul class="pricing-features">
+        <li>30 tweets per month</li>
+        <li>2 long-form threads</li>
+        <li>Written in your voice</li>
+        <li>Delivered in 3 days</li>
+        <li>Unlimited revisions</li>
+      </ul>
+      <a class="pricing-cta" href="https://x.com/Henry_Cross804" target="_blank" rel="noopener">DM to Start</a>
+    </div>
+
+    <div class="pricing-card">
+      <p class="pricing-tier">Full Service</p>
+      <p class="pricing-price">£1,200</p>
+      <p class="pricing-period">per month</p>
+      <ul class="pricing-features">
+        <li>30 tweets per month</li>
+        <li>4 long-form threads</li>
+        <li>Reply strategy included</li>
+        <li>Monthly strategy call</li>
+        <li>Unlimited revisions</li>
+      </ul>
+      <a class="pricing-cta" href="https://x.com/Henry_Cross804" target="_blank" rel="noopener">DM to Start</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to build your<br><em>authority on X?</em></h2>
+    <p>DM me "WRITE" on X. I'll respond within 24 hours and we can talk through what makes sense for your account.</p>
+    <a class="btn-primary" href="https://x.com/Henry_Cross804" target="_blank" rel="noopener">DM Henry on X &rarr;</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Henry Cross. All rights reserved.</p>
+  <a href="https://x.com/Henry_Cross804" target="_blank" rel="noopener">@Henry_Cross804</a>
+</footer>
+
+</body>
+</html>
